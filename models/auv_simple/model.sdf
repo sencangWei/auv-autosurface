@@ -32,42 +32,78 @@
       </sensor>
     </link>
 
-    <!--  主推进器（尾部，前进后退） -->
-    <joint name="propeller_joint" type="revolute">
+    <!-- ===== 左推进器（尾部左侧） ===== -->
+    <joint name="left_thruster_joint" type="revolute">
       <parent>base_link</parent>
-      <child>propeller_link</child>
-      <axis>
-        <xyz>1 0 0</xyz>   
-      </axis>
-      <pose>-0.6 0 0 0 0 0</pose>   <!-- 放在AUV尾部 -->
+      <child>left_thruster_link</child>
+      <axis><xyz>1 0 0</xyz></axis>
+      <pose>-0.6 -0.15 0 0 0 0</pose>
     </joint>
-
-    <link name="propeller_link">
+    <link name="left_thruster_link">
       <inertial>
-        <mass>0.1</mass>
+        <mass>0.05</mass>
         <inertia>
-          <ixx>0.001</ixx> <ixy>0.0</ixy> <ixz>0.0</ixz>
-          <iyy>0.001</iyy> <iyz>0.0</iyz>
-          <izz>0.001</izz>
+          <ixx>0.0005</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.0005</iyy> <iyz>0</iyz>
+          <izz>0.0005</izz>
         </inertia>
       </inertial>
-      <visual name="propeller_visual">
+      <visual name="left_visual">
         <geometry>
-          <cylinder><radius>0.08</radius><length>0.04</length></cylinder>
+          <cylinder><radius>0.06</radius><length>0.03</length></cylinder>
         </geometry>
+        <material>
+          <ambient>0 1 0 1</ambient>
+          <diffuse>0 1 0 1</diffuse>
+        </material>
       </visual>
     </link>
 
-    <!-- 主推进器插件 -->
-    <plugin
-      filename="gz-sim-thruster-system"
-      name="gz::sim::systems::Thruster">
+    <!-- ===== 右推进器（尾部右侧） ===== -->
+    <joint name="right_thruster_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_thruster_link</child>
+      <axis><xyz>1 0 0</xyz></axis>
+      <pose>-0.6 0.15 0 0 0 0</pose>
+    </joint>
+    <link name="right_thruster_link">
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.0005</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.0005</iyy> <iyz>0</iyz>
+          <izz>0.0005</izz>
+        </inertia>
+      </inertial>
+      <visual name="right_visual">
+        <geometry>
+          <cylinder><radius>0.06</radius><length>0.03</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- 左推进器插件 -->
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
       <namespace>auv_simple</namespace>
-      <joint_name>propeller_joint</joint_name>
-      <thrust_coefficient>0.01</thrust_coefficient>  <!-- 推力系数 -->
+      <joint_name>left_thruster_joint</joint_name>
+      <thrust_coefficient>0.005</thrust_coefficient>
       <fluid_density>1000</fluid_density>
-      <propeller_diameter>0.15</propeller_diameter>   <!-- 螺旋桨直径 -->
-      <topic>/model/auv_simple/joint/propeller_joint/cmd_thrust</topic>
+      <propeller_diameter>0.12</propeller_diameter>
+      <topic>/model/auv_simple/joint/left_thruster_joint/cmd_thrust</topic>
+    </plugin>
+
+    <!-- 右推进器插件 -->
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>auv_simple</namespace>
+      <joint_name>right_thruster_joint</joint_name>
+      <thrust_coefficient>0.005</thrust_coefficient><!-- 推力系数 -->
+      <fluid_density>1000</fluid_density>
+      <propeller_diameter>0.12</propeller_diameter><!-- 螺旋桨直径 -->
+      <topic>/model/auv_simple/joint/right_thruster_joint/cmd_thrust</topic>
     </plugin>
 
 
