@@ -15,28 +15,12 @@
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
     <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
-      <uniform_fluid_density>1025</uniform_fluid_density>
+      <uniform_fluid_density>1000</uniform_fluid_density>
     </plugin>
-    <model name="auv_simple">
+    <include>
+      <uri>model://auv_simple</uri>
       <pose>0 0 -3 0 0 0</pose>
-      <link name="base_link">
-        <inertial>
-          <mass>150.0</mass>
-          <inertia><ixx>3.1</ixx><ixy>0</ixy><ixz>0</ixz><iyy>19.1</iyy><iyz>0</iyz><izz>20.0</izz></inertia>
-        </inertial>
-        <visual name="visual">
-          <geometry><box><size>1.2 0.4 0.3</size></box></geometry>
-          <material><ambient>1.0 0.8 0.0 1</ambient><diffuse>1.0 0.8 0.0 1</diffuse></material>
-        </visual>
-        <collision name="collision">
-          <geometry><box><size>1.2 0.4 0.3</size></box></geometry>
-        </collision>
-        <sensor name="imu_sensor" type="imu"><always_on>1</always_on><update_rate>50</update_rate><imu/></sensor>
-      </link>
-      <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
-        <default>8.0</default><ang_damping>5.0</ang_damping><link_name>base_link</link_name>
-      </plugin>
-    </model>
+    </include>
     <model name="seafloor">
       <static>true</static>
       <link name="floor_link">

@@ -11,6 +11,7 @@ def generate_launch_description():
     model_path = os.path.join(pkg_share, "models")
     world_path = os.path.join(pkg_share, "worlds", "underwater.sdf")
 
+    # 启动 Gazebo
     gazebo = ExecuteProcess(
         cmd=[
             "bash", "-c",
@@ -22,6 +23,7 @@ def generate_launch_description():
         output="screen"
     )
 
+    # IMU 桥接
     imu_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
@@ -32,7 +34,16 @@ def generate_launch_description():
         output="screen"
     )
 
+    # 新增：推力控制节点
+    thrust_controller_node = Node(
+        package="auv_sim",
+        executable="thrust_controller_node",
+        name="thrust_controller_node",
+        output="screen"
+    )
+
     return LaunchDescription([
         gazebo,
-        imu_bridge
+        imu_bridge,
+        thrust_controller_node
     ])

@@ -36,7 +36,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-             'buoyancy_node.py = auv_sim.buoyancy_node:main',
+             'buoyancy_node = auv_sim.buoyancy_node:main',
+             'thrust_controller_node = auv_sim.thrust_controller_node:main',
         ],
     },
 )
