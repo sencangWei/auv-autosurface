@@ -38,6 +38,7 @@ setup(
         'console_scripts': [
              'buoyancy_node = auv_sim.buoyancy_node:main',
              'thrust_controller_node = auv_sim.thrust_controller_node:main',
+             'depth_controller_node = auv_sim.depth_controller_node:main',
         ],
     },
 )

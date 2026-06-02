@@ -11,7 +11,9 @@
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>gazebo_msgs</depend>
-
+  <depend>gz-msgs10</depend>
+  <depend>gz-transport13</depend>
+  
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>

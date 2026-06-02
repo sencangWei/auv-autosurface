@@ -34,6 +34,17 @@ def generate_launch_description():
         output="screen"
     )
 
+    # ★ 新增：里程计桥接
+    odom_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        name='odom_bridge',
+        arguments=[
+            '/model/auv_simple/odometry@nav_msgs/msg/Odometry@gz.msgs.Odometry'
+        ],
+        output='screen'
+    )
+
     # 新增：推力控制节点
     thrust_controller_node = Node(
         package="auv_sim",
@@ -42,8 +53,16 @@ def generate_launch_description():
         output="screen"
     )
 
+    depth_controller_node = Node(
+        package='auv_sim',
+        executable='depth_controller_node',
+        name='depth_controller_node',
+        output='screen'
+)
     return LaunchDescription([
         gazebo,
         imu_bridge,
-        thrust_controller_node
+        odom_bridge,
+        thrust_controller_node,
+        depth_controller_node
     ])

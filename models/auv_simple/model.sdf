@@ -156,5 +156,16 @@
       <link_name>base_link</link_name>
     </plugin>
 
+    <!-- 里程计发布插件 -->
+    <plugin
+      filename="gz-sim-odometry-publisher-system"
+      name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>                         
+      <base_frame>auv_simple/base_link</base_frame>    
+      <odom_topic>/model/auv_simple/odometry</odom_topic>
+      <update_rate>50</update_rate>
+      <!-- [修复] 添加3D维度，否则不发布Z坐标 -->
+      <dimensions>3</dimensions>
+    </plugin>
   </model>
 </sdf>
